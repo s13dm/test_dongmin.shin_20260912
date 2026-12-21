@@ -36,6 +36,9 @@ class PostControllerTest {
 	@Test
 	void findMissingPostReturnsNotFound() throws Exception {
 		mockMvc.perform(get("/api/posts/999"))
-				.andExpect(status().isNotFound());
+				.andExpect(status().isNotFound())
+				.andExpect(jsonPath("$.status", is(404)))
+				.andExpect(jsonPath("$.error", is("Not Found")))
+				.andExpect(jsonPath("$.message", is("Post not found: id=999")));
 	}
 }
