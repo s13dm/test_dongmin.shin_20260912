@@ -1,0 +1,6 @@
+# 로컬 실행용 Kafka (KRaft 단일 노드). 사용: docker compose up -d
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    ports:
+      - "9092:9092"
